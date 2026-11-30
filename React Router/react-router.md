@@ -320,6 +320,8 @@ navigate('/home', { replace: true })
 
 ## 六、useParams 动态路由参数
 
+***param 参数***
+
 假设我们正在开发一个用户管理系统。
 
 每个用户都有一个独立的详情页面：
@@ -478,6 +480,8 @@ const [searchParams, setSearchParams] = useSearchParams()
 
 - `setSearchParams`：修改查询参数。
 
+- 可以随便取，但顺序固定。
+
 例如：
 
 ```js
@@ -597,23 +601,17 @@ function Admin() {
 
 访问 `/admin/user`：
 
-
-
 Admin 父组件
 
 后台管理系统
 
 用户管理 | 商品管理
 
-
-
 Outlet 子路由位置
 
 User 组件
 
 用户管理页面
-
-
 
 访问 `/admin/product` 时，父组件不变，Outlet 位置显示 Product 组件。
 
@@ -688,7 +686,7 @@ function ProtectedRoute() {
 
 ### 项目结构
 
-```
+```js
 src/
 ├── main.jsx
 ├── App.jsx
@@ -700,7 +698,7 @@ src/
 
 ### 1. main.jsx
 
-```
+```js
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
@@ -717,7 +715,7 @@ ReactDOM.createRoot(
 
 ### 2. App.jsx
 
-```
+```js
 import { Routes, Route, Link } from 'react-router'
 
 import Home from './pages/Home'
@@ -752,7 +750,7 @@ export default App
 
 ### 3. Home.jsx
 
-```
+```js
 function Home() {
   return <h1>这是首页</h1>
 }
@@ -762,7 +760,7 @@ export default Home
 
 ### 4. About.jsx
 
-```
+```js
 function About() {
   return <h1>这是关于页面</h1>
 }
@@ -772,7 +770,7 @@ export default About
 
 ### 5. User.jsx
 
-```
+```js
 import { useParams } from 'react-router'
 
 function User() {
@@ -864,5 +862,3 @@ React Router 学习清单
 4. `useParams`：理解如何从 URL 获取数据。
 
 这四个掌握之后，再学习 `Outlet` 和嵌套路由。
-
-下一步建议： 可以拿你之前做的 TodoList 项目练习 React Router，例如增加首页、任务列表页和任务详情页，把路由真正用到项目中。
