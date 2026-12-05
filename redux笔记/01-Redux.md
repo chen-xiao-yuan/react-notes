@@ -2,8 +2,6 @@
 
 Redux 是 React 学习中非常重要的一个知识点。
 
-在学习 Redux 之前，你需要先理解一个问题：
-
 **如果一个 React 项目中有很多组件，而这些组件都需要使用同一份数据，应该怎么办？**
 
 这就是 Redux 主要解决的问题。
@@ -13,14 +11,6 @@ Redux 是 React 学习中非常重要的一个知识点。
 **Redux 是一个 JavaScript 状态管理工具。**
 
 它可以帮助我们集中管理应用中的数据（State）。
-
-先看一个例子：
-
-假设我们正在开发一个购物网站。
-
-[Figma Ecommerce Website Template](https://images.openai.com/static-rsc-4/UrlT08hLWIxLhNbTgJT6TzKSdJ5S6w0XPzFvrEnm5T7smpX3i4AFeWtLxA1rlKfjK9F237bSYLLUAr7OvtTjXDlwnbJHdnf6XOfpyR9ycDa6b0zqn4Zl2_XYL35QlwmRlxq6Mp5Tk-iBMk4wX4JYLgeWvaBb6t409u6v4l2VlSg?purpose=inline)
-
-[templates.rjuuc.edu.np](https://templates.rjuuc.edu.np/en/figma-ecommerce-website-template.html?utm_source=chatgpt.com)
 
 页面中有三个组件：
 
@@ -40,21 +30,7 @@ Redux 是 React 学习中非常重要的一个知识点。
 
 3. Cart 组件同步显示新增的商品。
 
-问题来了：
-
-这三个组件可能处于不同的位置，甚至没有直接的父子关系。
-
-如果只使用 React 的 `useState`，我们可能需要：
-
-- 把状态提升到共同的父组件。
-
-- 通过 props 一层一层传递数据。
-
-- 通过回调函数通知父组件修改数据。
-
-当项目越来越复杂时，这种方式会变得非常麻烦。
-
-Redux 就是为了解决这个问题而出现的。
+---
 
 **不使用 Redux**
 
@@ -67,6 +43,8 @@ Redux 就是为了解决这个问题而出现的。
 **Cart**
 
 组件之间可能需要多层 props 传递。
+
+---
 
 **使用 Redux**
 
@@ -81,6 +59,8 @@ Redux 就是为了解决这个问题而出现的。
 **Cart**
 
 组件可以直接读取 Store 中的数据，并通过 dispatch 发起修改。
+
+---
 
 简单理解：
 
@@ -97,8 +77,6 @@ Redux 最重要的是三个概念：
 2. Action
 
 3. Reducer
-
-我们一个一个学习。
 
 ## **1. Store：仓库**
 
@@ -806,21 +784,19 @@ const [show, setShow] = useState(false);
 
 **Redux 基础测试**
 
-
-
-**1****.** **Redux 中，Store 的主要作用是什么？**
+**1** .**Redux 中，Store 的主要作用是什么？**
 
 存储应用状态
 
-**2****.** **React 组件中，哪个 Hook 用来读取 Redux 数据？**
+**2**. **React 组件中，哪个 Hook 用来读取 Redux 数据？**
 
 useSelector
 
-**3****.** **dispatch(add()) 的作用是什么？**
+**3.** **dispatch(add()) 的作用是什么？**
 
 发送 Action
 
-**4****.** **如果执行 dispatch(add(5))，Reducer 中应该通过什么获取 5？**
+**4.** **如果执行 dispatch(add(5))，Reducer 中应该通过什么获取 5？**
 
 action.payload
 
@@ -840,4 +816,4 @@ action.payload
 
 7. Redux 在实际项目中的应用。
 
-**我建议你下一步重点学习：多个 Slice 的使用，以及 Redux 如何实现登录状态管理。** 这两个知识点在实际 React 项目中非常常见。
+**我建议下一步重点学习：多个 Slice 的使用，以及 Redux 如何实现登录状态管理。** 这两个知识点在实际 React 项目中非常常见。

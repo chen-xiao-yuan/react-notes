@@ -1,10 +1,10 @@
-如果你不写 `BrowserRouter`，要看你使用的是哪种路由配置方式。
+写不写 `BrowserRouter`，要看使用的是哪种路由配置方式。
 
 ## **一、使用组件式路由**
 
 例如：
 
-```
+```js
 import { Routes, Route } from 'react-router'
 
 function App() {
@@ -19,7 +19,7 @@ function App() {
 
 如果外面没有 `BrowserRouter`，通常会报错：
 
-```
+```js
 useRoutes() may be used only in the context of a Router component
 ```
 
@@ -29,7 +29,7 @@ useRoutes() may be used only in the context of a Router component
 
 所以一般要在 `main.jsx` 中配置：
 
-```
+```js
 import { BrowserRouter } from 'react-router'
 
 ReactDOM.createRoot(
@@ -43,9 +43,7 @@ ReactDOM.createRoot(
 
 ## **二、使用 createBrowserRouter**
 
-如果你使用的是之前截图中的写法：
-
-```
+```js
 const router = createBrowserRouter([
   {
     path: '/',
@@ -58,11 +56,11 @@ const router = createBrowserRouter([
 ])
 ```
 
-那么就不需要再写 `BrowserRouter`！
+不需要再写 `BrowserRouter`！
 
 但是需要使用 `RouterProvider`：
 
-```
+```js
 import { RouterProvider } from 'react-router'
 
 ReactDOM.createRoot(
@@ -87,7 +85,7 @@ ReactDOM.createRoot(
 
 你现在学习的 `createBrowserRouter` 方式，记住这一套就行：
 
-```
+```js
 createBrowserRouter
         ↓
 创建路由配置
