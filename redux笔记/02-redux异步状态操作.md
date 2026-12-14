@@ -1,5 +1,9 @@
 # **Redux 异步状态操作（createAsyncThunk）**
 
+***async 异步***
+
+***thunk 延迟求值的函数***
+
 前面我们学习了 Redux 的同步状态操作，例如：
 
 ```js
@@ -143,9 +147,7 @@ action.payload
 
 这点非常重要，后面会用到。
 
-# **三、createAsyncThunk 自动生成三个状态**
-
-这是最重要的知识点。
+# **三、createAsyncThunk 自动生成三个状**
 
 当我们使用 `createAsyncThunk` 创建异步操作时，它会自动生成三个 Action：
 
@@ -384,7 +386,7 @@ state.userInfo = action.payload;
 
 ### **⑤ 处理 rejected**
 
-```
+```js
 .addCase(getUser.rejected, (state, action) => {
     state.loading = false;
     state.error = action.error.message;
@@ -393,13 +395,13 @@ state.userInfo = action.payload;
 
 当请求失败时：
 
-```
+```js
 state.loading = false;
 ```
 
 表示请求已经结束。
 
-```
+```js
 state.error = action.error.message;
 ```
 
@@ -411,7 +413,7 @@ state.error = action.error.message;
 
 `store.js`：
 
-```
+```js
 import { configureStore } from "@reduxjs/toolkit";
 
 import userReducer from "./userSlice";
@@ -429,13 +431,13 @@ export default store;
 
 注意：
 
-```
+```js
 user: userReducer
 ```
 
 因此以后获取用户状态时，要使用：
 
-```
+```js
 state.user.userInfo
 state.user.loading
 state.user.error
@@ -445,7 +447,7 @@ state.user.error
 
 接下来打开 `App.jsx`：
 
-```
+```js
 import { useSelector, useDispatch } from "react-redux";
 
 import { getUser } from "./redux/userSlice";
@@ -492,7 +494,7 @@ export default App;
 
 **1. 获取状态**
 
-```
+```js
 const { userInfo, loading, error } = useSelector(
     state => state.user
 );
@@ -502,7 +504,7 @@ const { userInfo, loading, error } = useSelector(
 
 相当于：
 
-```
+```js
 const userInfo = useSelector(
     state => state.user.userInfo
 );
@@ -518,13 +520,13 @@ const error = useSelector(
 
 **2. 发送异步 Action**
 
-```
+```js
 dispatch(getUser());
 ```
 
 这里和之前的同步操作很像：
 
-```
+```js
 dispatch(increment());
 ```
 
@@ -536,7 +538,7 @@ dispatch(increment());
 
 **3. 根据状态显示内容**
 
-```
+```js
 {loading && <p>正在加载...</p>}
 
 {error && <p>{error}</p>}
@@ -564,7 +566,7 @@ dispatch(increment());
 
 **同步操作**
 
-```
+```js
 reducers: {
     increment(state) {
         state.count++;
@@ -576,7 +578,7 @@ reducers: {
 
 **异步操作**
 
-```
+```js
 extraReducers: (builder) => {
     builder
         .addCase(getUser.pending, ...)
@@ -593,7 +595,7 @@ extraReducers: (builder) => {
 
 只需要修改 `createAsyncThunk`。
 
-```
+```js
 export const getUser = createAsyncThunk(
     "user/getUser",
 
@@ -613,7 +615,7 @@ export const getUser = createAsyncThunk(
 
 这里：
 
-```
+```js
 async (id) => {}
 ```
 
@@ -621,7 +623,7 @@ async (id) => {}
 
 组件中：
 
-```
+```js
 dispatch(getUser(3));
 ```
 
@@ -629,13 +631,13 @@ dispatch(getUser(3));
 
 最终请求：
 
-```
+```js
 https://jsonplaceholder.typicode.com/users/3
 ```
 
 这个和之前同步操作中的 `payload` 有相似之处：
 
-```
+```js
 dispatch(add(5));
 ```
 
@@ -647,7 +649,7 @@ dispatch(add(5));
 
 1. **createAsyncThunk 创建异步 Action**
    
-   ```
+   ```js
    export const getUser = createAsyncThunk(
       "user/getUser",
       async () => {
@@ -659,13 +661,13 @@ dispatch(add(5));
 
 2. **组件 dispatch 发送请求**
    
-   ```
+   ```js
    dispatch(getUser());
    ```
 
 3. **pending 处理请求中状态**
    
-   ```
+   ```js
    state.loading = true;
    ```
 
@@ -677,13 +679,13 @@ dispatch(add(5));
 
 5. **extraReducers 修改 Redux 状态**
    
-   ```
+   ```js
    state.userInfo = action.payload;
    ```
 
 6. **useSelector 获取新数据**
    
-   ```
+   ```js
    const userInfo = useSelector(
       state => state.user.userInfo
    );
@@ -693,53 +695,23 @@ dispatch(add(5));
 
 # **十、知识点自测**
 
-这几道题可以检查你是否真正理解了异步 Redux。
-
 **Redux 异步操作测试**
 
-0/4
-
-**1****.** **createAsyncThunk 自动生成几个状态 Action？**
-
-1个
-
-2个
+**1. createAsyncThunk 自动生成几个状态 Action？**
 
 3个
 
-4个
-
-**2****.** **请求成功后，服务器返回的数据通常从哪里获取？**
-
-state.payload
+**2. 请求成功后，服务器返回的数据通常从哪里获取？**
 
 action.payload
 
-action.data
-
-state.data
-
-**3****.** **异步 Action 的状态应该在哪里处理？**
-
-reducers
+**3. 异步 Action 的状态应该在哪里处理？**
 
 extraReducers
 
-configureStore
-
-useSelector
-
-**4****.** **dispatch(getUser(3)) 中的 3 会传到哪里？**
-
-createSlice 的 name
-
-initialState
+**4. dispatch(getUser(3)) 中的 3 会传到哪里？**
 
 异步函数的第一个参数
-
-Store 的 reducer
-
-提交答案
 
 **最后记住这四个核心知识点：**
 
@@ -752,5 +724,3 @@ Store 的 reducer
 4. `rejected`：请求失败。
 
 5. `extraReducers`：处理这三个状态。
-
-建议你接下来学习 **Redux 异步登录案例**：输入用户名和密码，发送登录请求，根据请求结果保存用户信息和登录状态。这能把 Redux、React 表单、异步请求三个知识点串起来。
